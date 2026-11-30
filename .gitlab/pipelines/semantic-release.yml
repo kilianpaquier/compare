@@ -20,6 +20,10 @@ include:
     GITLAB_TOKEN: $RELEASE_TOKEN
 
 semantic-release-info:
+  rules: [when: never]
+
+version:
+  extends: semantic-release-info
   rules: [when: on_success]
   variables:
     SEMREL_DRY_RUN: "true"
@@ -47,9 +51,18 @@ semantic-release-info:
     - cat "$SEMREL_CONFIG_DIR/semrel.out.env"
 
 semantic-release:
+  variables:
+    SEMREL_RELEASE_DISABLED: "true"
+
+release:
+  extends: semantic-release
+  # downloads every earlier stage's artifacts (go-build dist, node-build) instead of TBC's none
+  dependencies: null
+  variables:
+    SEMREL_RELEASE_DISABLED: "false"
   interruptible: false
 
-semantic-release:dry-run:
-  extends: semantic-release
+release:dry-run:
+  extends: release
   variables:
     SEMREL_DRY_RUN: "true"

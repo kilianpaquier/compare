@@ -20,6 +20,10 @@ include:
 
 go-build-test:
   needs: []
+  rules:
+    - if: '$GO_TEST_IMAGE != ""'
+      when: never
+    - !reference [.test-policy, rules]
 
 go-ci-lint:
   needs: []

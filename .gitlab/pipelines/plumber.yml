@@ -4,7 +4,7 @@
 include:
   # Plumber template
   # https://gitlab.com/getplumber/plumber
-  - remote: https://gitlab.com/getplumber/plumber/-/raw/f97e0377cdc54f51eeb75f817f458cb9af0a4db1/templates/plumber.yml # v0.7.11
+  - remote: https://gitlab.com/getplumber/plumber/-/raw/a7e1b5c281846012aa4bf5fbff093705e6a607a8/templates/plumber.yml # v0.7.24
     inputs:
       allow_failure: true
       badge: false
@@ -16,7 +16,7 @@ include:
       score_push: true
 
 variables:
-  PLUMBER_IMAGE: docker.io/getplumber/plumber:0.7.11@sha256:97176cdc9cec68f69d391554f997ec04d84efbcf46278c01b61f54c2cd2df019
+  PLUMBER_IMAGE: docker.io/getplumber/plumber:0.7.24@sha256:3d3fe4406e5df07b4c2066eec2cb14a44c95f53ff609ecfd6195946afd987b0c
 
 plumber:
   rules:
